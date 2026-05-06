@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Aso Dining — Premium Nigerian & Continental Restaurant in Abuja. Fine dining experience celebrating the richness of Nigerian flavours with continental elegance."/>
+<title>Aso Dining — Abuja's Finest Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --royal: #1a0a2e;
+  --royal-mid: #2d1254;
+  --royal-light: #3d1a6e;
+  --gold: #c8992a;
+  --gold-light: #e8b84b;
+  --gold-pale: #f5dfa0;
+  --cream: #fdf6e8;
+  --cream-dark: #f0e6cc;
+  --white: #ffffff;
+  --text-dark: #1a0a2e;
+  --text-muted: #7a6a9a;
+  --border: rgba(200,153,42,0.25);
+  --border-light: rgba(200,153,42,0.12);
+  --font-display: 'Cinzel', serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-body: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --ease2: cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--royal);color:var(--cream);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+button{font-family:var(--font-body);border:none;outline:none;cursor:pointer}
+input,select,textarea{font-size:16px!important;font-family:var(--font-body)}
+@media(hover:none){#cursor{display:none!important}body{cursor:auto}}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none}
+#cdot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:absolute;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cring{width:38px;height:38px;border-radius:50%;border:1px solid rgba(200,153,42,.5);position:absolute;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease)}
+body.ch #cdot{width:14px;height:14px}
+body.ch #cring{width:58px;height:58px;border-color:var(--gold)}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--royal);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem;transition:opacity .9s,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-emblem{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.loader-crest{width:70px;height:70px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:crestSpin 3s linear infinite}
+.loader-crest svg{width:36px;height:36px;fill:var(--gold)}
+@keyframes crestSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.loader-name{font-family:var(--font-display);font-size:2rem;letter-spacing:.3em;color:var(--gold);animation:namePulse 1.5s ease infinite}
+@keyframes namePulse{0%,100%{opacity:.5}50%{opacity:1}}
+.loader-tagline{font-family:var(--font-serif);font-size:.9rem;font-style:italic;color:var(--text-muted);letter-spacing:.15em}
+.loader-bar{width:160px;height:1px;background:rgba(200,153,42,.15);position:relative;overflow:hidden}
+.loader-bar::after{content:'';position:absolute;inset:0;background:var(--gold);animation:barFill 2.2s var(--ease) forwards}
+@keyframes barFill{from{width:0}to{width:100%}}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-l.on{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-r.on{opacity:1;transform:translateX(0)}
+.stag>*{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.stag.on>*:nth-child(1){opacity:1;transform:none;transition-delay:.05s}
+.stag.on>*:nth-child(2){opacity:1;transform:none;transition-delay:.15s}
+.stag.on>*:nth-child(3){opacity:1;transform:none;transition-delay:.25s}
+.stag.on>*:nth-child(4){opacity:1;transform:none;transition-delay:.35s}
+.stag.on>*:nth-child(5){opacity:1;transform:none;transition-delay:.45s}
+.stag.on>*:nth-child(6){opacity:1;transform:none;transition-delay:.55s}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+.eyebrow{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.sec-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.8rem);font-weight:400;line-height:1.1;color:var(--cream);margin-bottom:1.5rem}
+.sec-title em{font-style:italic;color:var(--gold)}
+.gold-rule{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+.gold-rule::before,.gold-rule::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.gold-rule::after{background:linear-gradient(to left,transparent,var(--gold))}
+.gold-rule-icon{color:var(--gold);font-size:.8rem}
+.btn-royal{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);padding:1rem 2.5rem;font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:transform .2s,box-shadow .3s;position:relative;overflow:hidden}
+.btn-royal::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);opacity:0;transition:opacity .3s}
+.btn-royal:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,153,42,.4)}
+.btn-royal:hover::after{opacity:1}
+.btn-outline{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:1rem 2.5rem;font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:all .3s;background:transparent}
+.btn-outline:hover{background:var(--gold);color:var(--royal)}
+.tag{display:inline-block;background:rgba(200,153,42,.15);border:1px solid rgba(200,153,42,.3);color:var(--gold-light);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:.3rem .8rem;border-radius:1px}
+.section{padding:7rem 5rem}
+.inner{max-width:1200px;margin:0 auto}
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:8000;background:var(--royal-mid);border:1px solid var(--gold);padding:1.2rem 1.8rem;min-width:300px;max-width:420px;transform:translateY(120%);opacity:0;transition:transform .4s var(--ease),opacity .4s;font-size:.9rem}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-title{font-family:var(--font-display);font-size:.8rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.3rem}
+.toast-msg{color:var(--cream-dark);font-size:.85rem;font-weight:300}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.8rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(26,10,46,.95);backdrop-filter:blur(20px);padding:1.1rem 5rem;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.2em;color:var(--cream)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(253,246,232,.6);transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:100%;height:1px;background:var(--gold);transition:right .3s var(--ease)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{right:0}
+.nav-cta{font-family:var(--font-display);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);padding:.65rem 1.6rem;font-weight:600;transition:box-shadow .3s,transform .2s}
+.nav-cta:hover{box-shadow:0 8px 30px rgba(200,153,42,.4);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;padding:4px}
+.hamburger span{width:24px;height:1px;background:var(--cream);transition:transform .3s,opacity .3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--royal);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mob-menu.open{opacity:1;visibility:visible}
+.mob-menu a{font-family:var(--font-display);font-size:2rem;letter-spacing:.1em;color:var(--cream);transition:color .3s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-divider{width:60px;height:1px;background:var(--border)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80');background-size:cover;background-position:center;transform:scale(1.08);animation:heroZoom 14s ease forwards}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,46,.97) 0%,rgba(26,10,46,.6) 45%,rgba(26,10,46,.25) 100%)}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-pattern{position:absolute;inset:0;z-index:1;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:30px 30px}
+.hero-content{position:relative;z-index:2;padding:0 5rem 5rem;max-width:850px}
+.hero-badge{display:inline-flex;align-items:center;gap:.8rem;border:1px solid rgba(200,153,42,.3);padding:.5rem 1.2rem;margin-bottom:2rem;opacity:0;animation:fadeUp .8s var(--ease) 2s forwards}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:dotPulse 2s ease infinite}
+@keyframes dotPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.hero-badge-text{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.hero-title{font-family:var(--font-display);font-size:clamp(3rem,7.5vw,7rem);font-weight:400;line-height:.95;letter-spacing:.02em;color:var(--cream);margin-bottom:1.5rem;opacity:0;animation:fadeUp 1s var(--ease) 2.1s forwards}
+.hero-title em{font-style:italic;color:var(--gold);font-family:var(--font-serif);font-size:1.1em}
+.hero-sub{max-width:480px;font-family:var(--font-serif);font-size:1.1rem;font-weight:300;color:rgba(253,246,232,.65);line-height:1.8;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s var(--ease) 2.3s forwards}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s var(--ease) 2.5s forwards}
+.hero-strip{position:absolute;bottom:0;left:0;right:0;z-index:2;background:rgba(45,18,84,.8);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);opacity:0;animation:fadeUp .8s var(--ease) 2.8s forwards}
+.strip-item{padding:1.2rem 2rem;border-right:1px solid var(--border);text-align:center}
+.strip-item:last-child{border-right:none}
+.strip-n{font-family:var(--font-display);font-size:1.8rem;color:var(--gold);line-height:1;display:block}
+.strip-l{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-top:.3rem}
+.hero-scroll{position:absolute;right:5rem;bottom:6rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.8rem;opacity:0;animation:fadeUp .8s var(--ease) 3s forwards}
+.scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%,100%{opacity:.4;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-txt{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);writing-mode:vertical-rl}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   ABOUT STRIP
+   ============================================================ */
+#about-strip{background:var(--royal-mid);padding:5rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
+.about-img-stack{position:relative;padding-bottom:3rem}
+.about-main-img{aspect-ratio:4/5;overflow:hidden}
+.about-main-img img{transition:transform .8s var(--ease);height:100%}
+.about-main-img:hover img{transform:scale(1.04)}
+.about-float-img{position:absolute;bottom:0;right:-2rem;width:52%;aspect-ratio:1;overflow:hidden;border:5px solid var(--royal-mid)}
+.about-float-img img{transition:transform .8s var(--ease);height:100%}
+.about-float-img:hover img{transform:scale(1.06)}
+.about-gold-accent{position:absolute;top:2rem;left:-1.5rem;width:3px;height:100px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.about-text p{font-family:var(--font-serif);font-size:1.05rem;font-weight:300;color:rgba(253,246,232,.7);line-height:1.9;margin-bottom:1rem}
+.about-text p strong{color:var(--cream);font-weight:600}
+.about-badges{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.a-badge{padding:.5rem 1rem;border:1px solid var(--border);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+#menu{background:var(--royal);padding:7rem 5rem}
+.menu-header{text-align:center;margin-bottom:4rem}
+.menu-header .gold-rule{justify-content:center;max-width:400px;margin:1.5rem auto}
+.menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:0;border:1px solid var(--border);width:fit-content;margin:0 auto 3.5rem}
+.menu-tab{padding:.7rem 1.6rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);background:transparent;border-right:1px solid var(--border);transition:all .3s;font-family:var(--font-body)}
+.menu-tab:last-child{border-right:none}
+.menu-tab.active,.menu-tab:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);font-weight:500}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto}
+.menu-card{background:var(--royal-mid);border:1px solid var(--border-light);overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.menu-card:hover{border-color:rgba(200,153,42,.4);transform:translateY(-4px)}
+.menu-card-img{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--royal-light)}
+.menu-card-img img{height:100%;transition:transform .7s var(--ease);filter:brightness(.9)saturate(.95)}
+.menu-card:hover .menu-card-img img{transform:scale(1.07);filter:brightness(1)saturate(1.05)}
+.menu-card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--royal-light),var(--royal-mid))}
+.menu-card-body{padding:1.5rem}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;margin-bottom:.5rem}
+.menu-card-name{font-family:var(--font-display);font-size:1rem;font-weight:400;color:var(--cream);line-height:1.2}
+.menu-card-price{font-family:var(--font-serif);font-size:1.1rem;color:var(--gold);white-space:nowrap;font-weight:600}
+.menu-card-desc{font-family:var(--font-serif);font-size:.88rem;font-weight:300;color:rgba(253,246,232,.6);line-height:1.6;margin-bottom:1rem}
+.menu-card-footer{display:flex;justify-content:space-between;align-items:center}
+.add-btn{background:rgba(200,153,42,.1);border:1px solid rgba(200,153,42,.3);color:var(--gold);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1rem;transition:all .3s;font-family:var(--font-body)}
+.add-btn:hover{background:var(--gold);color:var(--royal)}
+
+/* ============================================================
+   CART
+   ============================================================ */
+#cart-btn{position:fixed;bottom:2rem;left:2rem;z-index:2000;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 8px 30px rgba(200,153,42,.5);transition:transform .3s;display:none}
+#cart-btn:hover{transform:scale(1.1)}
+#cart-count{position:absolute;top:-4px;right:-4px;background:var(--royal);color:var(--gold);width:20px;height:20px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold)}
+#cart-panel{position:fixed;right:0;top:0;bottom:0;width:420px;background:var(--royal-mid);border-left:1px solid var(--border);z-index:3000;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+#cart-panel.open{transform:translateX(0)}
+.cart-header{padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:var(--font-display);font-size:1rem;letter-spacing:.15em;color:var(--cream)}
+.cart-close{background:transparent;color:var(--text-muted);font-size:1.2rem;transition:color .3s}
+.cart-close:hover{color:var(--gold)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border-light)}
+.cart-item-name{font-size:.88rem;color:var(--cream);font-weight:400}
+.cart-item-qty{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text-muted)}
+.qty-btn{background:rgba(200,153,42,.1);border:1px solid var(--border);color:var(--gold);width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.qty-btn:hover{background:var(--gold);color:var(--royal)}
+.cart-item-price{font-size:.88rem;color:var(--gold);font-family:var(--font-serif)}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--text-muted);font-family:var(--font-serif);font-style:italic;font-size:1rem}
+.cart-footer{padding:1.5rem 2rem;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:1.5rem;font-size:.9rem}
+.cart-total-label{color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+.cart-total-val{font-family:var(--font-display);font-size:1.2rem;color:var(--gold)}
+.cart-form{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1rem}
+.cart-form input{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--cream);padding:.8rem 1rem;font-size:.85rem;outline:none;transition:border .3s}
+.cart-form input:focus{border-color:var(--gold)}
+.cart-form input::placeholder{color:var(--text-muted)}
+.cart-submit{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);padding:1rem;font-family:var(--font-display);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:box-shadow .3s}
+.cart-submit:hover{box-shadow:0 8px 30px rgba(200,153,42,.4)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2500;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.on{opacity:1;visibility:visible}
+
+/* ============================================================
+   RESERVATION
+   ============================================================ */
+#reservation{background:linear-gradient(135deg,var(--royal-mid) 0%,var(--royal) 60%,var(--royal-mid) 100%);padding:7rem 5rem;position:relative;overflow:hidden}
+#reservation::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(200,153,42,.03) 0,rgba(200,153,42,.03) 1px,transparent 0,transparent 50%);background-size:40px 40px}
+.res-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;position:relative;z-index:1}
+.res-info p{font-family:var(--font-serif);font-size:1.05rem;font-weight:300;color:rgba(253,246,232,.65);line-height:1.9;margin-bottom:1.5rem}
+.res-hours{margin-top:2rem}
+.res-hours-title{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.res-hours-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border-light);font-size:.88rem}
+.res-hours-day{color:rgba(253,246,232,.7);font-weight:300}
+.res-hours-time{color:var(--cream)}
+.res-form-wrap{background:rgba(45,18,84,.6);border:1px solid var(--border);padding:2.5rem}
+.res-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--cream);padding:.9rem 1.1rem;outline:none;transition:border .3s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(122,106,154,.5)}
+.fg select option{background:var(--royal-mid)}
+.fg textarea{resize:none}
+.form-submit{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--royal);padding:1.1rem;font-family:var(--font-display);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;transition:box-shadow .3s,transform .2s;width:100%}
+.form-submit:hover{box-shadow:0 10px 35px rgba(200,153,42,.45);transform:translateY(-1px)}
+.form-submit:disabled{opacity:.6;transform:none;cursor:not-allowed}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+#gallery{background:var(--royal-mid);padding:7rem 5rem}
+.gallery-header{text-align:center;margin-bottom:4rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;max-width:1300px;margin:0 auto}
+.gi{overflow:hidden;position:relative;background:var(--royal-light)}
+.gi:nth-child(1){grid-column:span 6;grid-row:span 2}
+.gi:nth-child(2){grid-column:span 6}
+.gi:nth-child(3){grid-column:span 6}
+.gi:nth-child(4){grid-column:span 4}
+.gi:nth-child(5){grid-column:span 4}
+.gi:nth-child(6){grid-column:span 4}
+.gi img{width:100%;height:100%;min-height:200px;object-fit:cover;transition:transform .8s var(--ease),filter .5s;filter:brightness(.85)saturate(.9)}
+.gi:hover img{transform:scale(1.06);filter:brightness(1)saturate(1.1)}
+.gi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,46,.75)0%,transparent 50%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.2rem}
+.gi:hover .gi-overlay{opacity:1}
+.gi-label{font-family:var(--font-serif);font-size:1rem;font-style:italic;color:var(--cream)}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials{background:var(--royal);padding:7rem 5rem;overflow:hidden}
+.test-header{text-align:center;margin-bottom:4rem}
+.test-track{display:flex;gap:1.5rem;width:max-content;animation:marquee 35s linear infinite}
+.test-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.test-card{width:380px;flex-shrink:0;background:var(--royal-mid);border:1px solid var(--border-light);padding:2.2rem;transition:border-color .3s}
+.test-card:hover{border-color:var(--gold)}
+.test-stars{color:var(--gold);font-size:.75rem;letter-spacing:.15em;margin-bottom:.8rem}
+.test-qmark{font-family:var(--font-serif);font-size:4rem;color:rgba(200,153,42,.3);line-height:1;margin-bottom:.5rem}
+.test-text{font-family:var(--font-serif);font-size:.98rem;font-style:italic;color:rgba(253,246,232,.75);line-height:1.7;margin-bottom:1.5rem}
+.test-author{display:flex;align-items:center;gap:.9rem}
+.test-av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.test-av img{width:100%;height:100%;object-fit:cover}
+.test-name{font-size:.82rem;color:var(--cream);font-weight:500}
+.test-role{font-size:.72rem;color:var(--text-muted)}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{background:var(--royal-mid);padding:7rem 5rem}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:6rem}
+.contact-info p{font-family:var(--font-serif);font-size:1.05rem;font-weight:300;color:rgba(253,246,232,.65);line-height:1.9;margin-bottom:2rem}
+.contact-details{list-style:none;margin-bottom:2rem}
+.contact-details li{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border-light);font-size:.88rem}
+.contact-details li:first-child{border-top:1px solid var(--border-light)}
+.cd-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);min-width:80px;padding-top:.1rem;font-weight:500}
+.cd-val{color:rgba(253,246,232,.75);font-weight:300;font-family:var(--font-serif);font-size:.95rem}
+.socials{display:flex;gap:.8rem}
+.soc{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--text-muted);transition:all .3s}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+.contact-form-wrap{background:rgba(26,10,46,.5);border:1px solid var(--border);padding:2.5rem}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--royal);border-top:1px solid var(--border);padding:4rem 5rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:3.5rem}
+.footer-logo-name{font-family:var(--font-display);font-size:2rem;letter-spacing:.15em;color:var(--cream);margin-bottom:.4rem}
+.footer-logo-name span{color:var(--gold)}
+.footer-tagline{font-family:var(--font-serif);font-size:.9rem;font-style:italic;color:var(--text-muted);line-height:1.7;max-width:240px;margin-bottom:1.5rem}
+.footer-col-title{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{font-size:.85rem;font-weight:300;color:var(--text-muted);transition:color .3s}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border-light);font-size:.78rem;color:rgba(122,106,154,.5)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1100px){
+  nav{padding:1.5rem 2.5rem}
+  nav.scrolled{padding:1rem 2.5rem}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+  .mob-menu{display:flex}
+  .section,.hero-content,.footer{padding-left:2.5rem;padding-right:2.5rem}
+  #hero{padding:0}
+  .hero-content{padding:0 2.5rem 8rem}
+  .hero-scroll{right:2.5rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-float-img{right:-1rem;bottom:-1rem}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .res-inner{grid-template-columns:1fr;gap:3rem}
+  .gi:nth-child(1){grid-column:span 12}
+  .gi:nth-child(2){grid-column:span 6}
+  .gi:nth-child(3){grid-column:span 6}
+  .gi:nth-child(n+4){grid-column:span 4}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2.5rem}
+  #menu,#reservation,#gallery,#testimonials,#contact,#about-strip{padding-left:2.5rem;padding-right:2.5rem}
+}
+@media(max-width:700px){
+  nav{padding:1rem 1.2rem}
+  nav.scrolled{padding:.8rem 1.2rem}
+  .hero-content{padding:0 1.2rem 10rem}
+  .hero-title{font-size:clamp(2.4rem,11vw,3.5rem)}
+  .hero-sub{font-size:1rem}
+  .hero-btns{flex-direction:column}
+  .btn-royal,.btn-outline{width:100%;text-align:center}
+  .hero-strip{grid-template-columns:repeat(2,1fr)}
+  .hero-strip .strip-item:nth-child(3){border-top:1px solid var(--border)}
+  .hero-strip .strip-item:nth-child(4){border-top:1px solid var(--border)}
+  .hero-scroll{display:none}
+  #about-strip,#menu,#reservation,#gallery,#testimonials,#contact{padding:4.5rem 1.2rem}
+  .about-img-stack{padding-bottom:1rem}
+  .about-float-img{position:relative;right:auto;bottom:auto;width:100%;border:none;margin-top:1rem}
+  .about-gold-accent{display:none}
+  .menu-tabs{width:100%}
+  .menu-tab{flex:1;min-width:80px;text-align:center;padding:.6rem .8rem;font-size:.65rem}
+  .menu-grid{grid-template-columns:1fr;gap:1rem}
+  .form-row{grid-template-columns:1fr;gap:1rem}
+  .res-form-wrap{padding:1.5rem}
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .gi,.gi:nth-child(n){grid-column:span 1;aspect-ratio:1}
+  .gi:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+  .test-card{width:290px;padding:1.6rem}
+  #cart-panel{width:100%}
+  .contact-form-wrap{padding:1.5rem}
+  footer{padding:3rem 1.2rem}
+  .footer-inner{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .sec-title{font-size:clamp(1.8rem,8vw,2.5rem)}
+}
+@media(max-width:380px){
+  .hero-title{font-size:2.2rem}
+  .menu-tab{font-size:.6rem;padding:.5rem .5rem}
+  .strip-n{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-emblem">
+    <div class="loader-crest">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="18,2 22,13 34,13 24,20 28,31 18,24 8,31 12,20 2,13 14,13" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="loader-name">ASO</div>
+    <div class="loader-tagline">Fine Dining · Abuja</div>
+  </div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"><div id="cdot"></div><div id="cring"></div></div>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <div class="cart-header">
+    <span class="cart-title">Your Order</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">Your order is empty.<br>Add dishes from our menu.</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cart-total-val">₦0</span>
+    </div>
+    <div class="cart-form">
+      <input type="text" id="cart-name" placeholder="Your name" />
+      <input type="text" id="cart-table" placeholder="Table number (or Takeaway)" />
+    </div>
+    <button class="cart-submit" onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<!-- CART BUTTON -->
+<button id="cart-btn" onclick="openCart()">
+  🛒<span id="cart-count">0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <div class="toast-msg" id="toast-msg"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">ASO <span>DINING</span></div>
+  <ul class="nav-links">
+    <li><a href="#about-strip">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#reservation')">Reserve a Table</button>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about-strip" class="mlink">About</a>
+  <div class="mob-divider"></div>
+  <a href="#menu" class="mlink">Menu</a>
+  <div class="mob-divider"></div>
+  <a href="#reservation" class="mlink">Reserve</a>
+  <div class="mob-divider"></div>
+  <a href="#gallery" class="mlink">Gallery</a>
+  <div class="mob-divider"></div>
+  <a href="#contact" class="mlink">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span class="hero-badge-text">Abuja's Premier Dining Destination</span>
+    </div>
+    <h1 class="hero-title">Where <em>Nigeria</em><br>Meets the<br>World's Table</h1>
+    <p class="hero-sub">A celebration of bold Nigerian flavours and continental elegance, served in the heart of Abuja. Every plate tells a story. Every visit is a memory.</p>
+    <div class="hero-btns">
+      <a href="#reservation" class="btn-royal">Reserve Your Table</a>
+      <a href="#menu" class="btn-outline">Explore the Menu</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="strip-item"><span class="strip-n" data-target="12">0</span><div class="strip-l">Years of Excellence</div></div>
+    <div class="strip-item"><span class="strip-n" data-target="85">0</span><div class="strip-l">Signature Dishes</div></div>
+    <div class="strip-item"><span class="strip-n" data-target="50">0</span><div class="strip-l">Private Tables</div></div>
+    <div class="strip-item"><span class="strip-n" data-target="4800">0</span><div class="strip-l">Happy Guests</div></div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><div class="scroll-txt">Scroll</div></div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about-strip">
+  <div class="about-grid inner">
+    <div class="about-img-stack reveal-l">
+      <div class="about-gold-accent"></div>
+      <div class="about-main-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Aso Dining interior" loading="lazy"/>
+      </div>
+      <div class="about-float-img">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80" alt="Plated dish" loading="lazy"/>
+      </div>
+    </div>
+    <div class="about-text reveal-r">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="sec-title">Born from <em>Pride</em><br>in Nigerian Flavour</h2>
+      <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+      <p>Named after the rolling plains of <strong>Aso Rock</strong>, we are Abuja's most celebrated dining destination — where the depth of West African culinary heritage meets the precision of continental fine dining.</p>
+      <p>Our chefs travel across Nigeria sourcing <strong>indigenous spices, grains, and produce</strong> that form the soul of every dish. We believe Nigerian food deserves a seat at the finest tables in the world.</p>
+      <p>Step inside, and let the aroma, warmth, and colour of our kitchen wrap around you like a story you've always known.</p>
+      <div class="about-badges stag">
+        <span class="tag">Award-Winning Kitchen</span>
+        <span class="tag">Indigenous Ingredients</span>
+        <span class="tag">Private Dining</span>
+        <span class="tag">Halal Certified</span>
+      </div>
+      <div style="height:2rem"></div>
+      <a href="#about" class="btn-royal">Our Full Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU
+     ============================================================ -->
+<section id="menu" class="section">
+  <div class="menu-header reveal">
+    <p class="eyebrow">Curated Flavours</p>
+    <h2 class="sec-title">The <em>Menu</em></h2>
+    <div class="gold-rule" style="max-width:400px;margin:1.5rem auto"><span class="gold-rule-icon">✦</span></div>
+  </div>
+  <div class="menu-tabs" id="menuTabs"></div>
+  <div class="menu-grid stag" id="menuGrid"></div>
+</section>
+
+<!-- ============================================================
+     RESERVATION
+     ============================================================ -->
+<section id="reservation">
+  <div class="res-inner">
+    <div class="reveal-l">
+      <p class="eyebrow">Book Your Experience</p>
+      <h2 class="sec-title">Reserve<br>Your <em>Table</em></h2>
+      <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+      <p>We seat a curated number of guests each evening to ensure every experience is unhurried, personal, and truly memorable. We recommend booking at least 48 hours in advance.</p>
+      <div class="res-hours">
+        <div class="res-hours-title">Opening Hours</div>
+        <div class="res-hours-row"><span class="res-hours-day">Monday – Thursday</span><span class="res-hours-time">12:00 – 22:00</span></div>
+        <div class="res-hours-row"><span class="res-hours-day">Friday – Saturday</span><span class="res-hours-time">12:00 – 23:30</span></div>
+        <div class="res-hours-row"><span class="res-hours-day">Sunday</span><span class="res-hours-time">13:00 – 21:00</span></div>
+      </div>
+    </div>
+    <div class="res-form-wrap reveal-r">
+      <form class="res-form" id="resForm" onsubmit="submitReservation(event)">
+        <div class="form-row">
+          <div class="fg"><label>Full Name *</label><input type="text" name="name" placeholder="Amina Okafor" required/></div>
+          <div class="fg"><label>Phone *</label><input type="tel" name="phone" placeholder="+234 800 000 0000" required/></div>
+        </div>
+        <div class="fg"><label>Email Address *</label><input type="email" name="email" placeholder="hello@example.com" required/></div>
+        <div class="form-row">
+          <div class="fg"><label>Date *</label><input type="date" name="date" required/></div>
+          <div class="fg"><label>Time *</label>
+            <select name="time" required>
+              <option value="" disabled selected>Select time</option>
+              <option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option>
+              <option>1:30 PM</option><option>2:00 PM</option><option>7:00 PM</option>
+              <option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option>
+              <option>9:00 PM</option><option>9:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Number of Guests *</label>
+            <select name="guests" required>
+              <option value="" disabled selected>Select</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7 – 10 (Group)</option>
+              <option>10+ (Private Dining)</option>
+            </select>
+          </div>
+          <div class="fg"><label>Special Occasion</label>
+            <select name="occasion">
+              <option value="None">None</option>
+              <option>Birthday</option><option>Anniversary</option>
+              <option>Business Dinner</option><option>Proposal</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label>Dietary Requirements / Notes</label><textarea name="notes" rows="3" placeholder="Allergies, special requests..."></textarea></div>
+        <button type="submit" class="form-submit" id="resSubmit">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery" class="section">
+  <div class="gallery-header reveal">
+    <p class="eyebrow">The Experience</p>
+    <h2 class="sec-title">A Feast for the <em>Eyes</em></h2>
+    <div class="gold-rule" style="max-width:400px;margin:1.5rem auto"><span class="gold-rule-icon">✦</span></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gi"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80" alt="Restaurant ambience" loading="lazy"/><div class="gi-overlay"><span class="gi-label">The Main Hall</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Nigerian food" loading="lazy"/><div class="gi-overlay"><span class="gi-label">Signature Dishes</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Fine dining" loading="lazy"/><div class="gi-overlay"><span class="gi-label">Evening Service</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=80" alt="Bar" loading="lazy"/><div class="gi-overlay"><span class="gi-label">The Lounge Bar</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Chef at work" loading="lazy"/><div class="gi-overlay"><span class="gi-label">The Kitchen</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600&q=80" alt="Dessert" loading="lazy"/><div class="gi-overlay"><span class="gi-label">Sweet Finishes</span></div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="test-header reveal">
+    <p class="eyebrow">Guest Voices</p>
+    <h2 class="sec-title">What Our <em>Guests</em> Say</h2>
+    <div class="gold-rule" style="max-width:400px;margin:1.5rem auto"><span class="gold-rule-icon">✦</span></div>
+  </div>
+  <div style="overflow:hidden"><div class="test-track" id="testTrack"></div></div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section">
+  <div class="contact-inner">
+    <div class="reveal-l">
+      <p class="eyebrow">Find Us</p>
+      <h2 class="sec-title">Get in <em>Touch</em></h2>
+      <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+      <p>Whether you have a question, a special request, or simply want to say hello — our team is always happy to hear from you.</p>
+      <ul class="contact-details">
+        <li><span class="cd-label">Address</span><span class="cd-val">Plot 14, Wuse Zone 5<br>Abuja, FCT, Nigeria</span></li>
+        <li><span class="cd-label">Phone</span><span class="cd-val">+234 (0) 803 456 7890</span></li>
+        <li><span class="cd-label">Email</span><span class="cd-val">hello@asodining.ng</span></li>
+        <li><span class="cd-label">Hours</span><span class="cd-val">Mon–Thu: 12pm – 10pm<br>Fri–Sat: 12pm – 11:30pm<br>Sunday: 1pm – 9pm</span></li>
+      </ul>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="Facebook">FB</a>
+        <a href="#" class="soc" aria-label="Twitter">TW</a>
+        <a href="#" class="soc" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal-r">
+      <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+        <div class="form-row">
+          <div class="fg"><label>Full Name *</label><input type="text" name="name" placeholder="Your name" required/></div>
+          <div class="fg"><label>Email *</label><input type="email" name="email" placeholder="you@email.com" required/></div>
+        </div>
+        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="+234 800 000 0000"/></div>
+        <div class="fg"><label>Subject</label>
+          <select name="subject">
+            <option>General Enquiry</option><option>Private Dining</option>
+            <option>Events & Catering</option><option>Feedback</option><option>Press</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message *</label><textarea name="message" rows="5" placeholder="How can we help you?" required></textarea></div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo-name">ASO <span>DINING</span></div>
+      <p class="footer-tagline">Where the richness of Nigerian heritage meets continental excellence. Abuja's finest table since 2013.</p>
+      <div class="socials" style="margin-top:1rem">
+        <a href="#" class="soc">IG</a><a href="#" class="soc">FB</a><a href="#" class="soc">TW</a><a href="#" class="soc">WA</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about-strip">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Experiences</div>
+      <ul class="footer-links">
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Corporate Events</a></li>
+        <li><a href="#">Catering Services</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Chef's Table</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit Us</div>
+      <ul class="footer-links">
+        <li><a href="#">Plot 14, Wuse Zone 5</a></li>
+        <li><a href="#">Abuja, FCT, Nigeria</a></li>
+        <li><a href="#">+234 (0) 803 456 7890</a></li>
+        <li><a href="#">hello@asodining.ng</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Aso Dining. All rights reserved.</span>
+    <span>Crafted with 🤍 in Abuja, Nigeria</span>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ── LOADER ──────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 2400);
+});
+
+// ── CUSTOM CURSOR ────────────────────────────────────────────
+const cdot = document.getElementById('cdot');
+const cring = document.getElementById('cring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cdot.style.left = mx + 'px'; cdot.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  cring.style.left = rx + 'px'; cring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.menu-card,.gi,.test-card,input,select,textarea').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
+});
+
+// ── NAVBAR ────────────────────────────────────────────────────
+const nb = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nb.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+const hb = document.getElementById('hamburger');
+const mm = document.getElementById('mobMenu');
+hb.addEventListener('click', () => {
+  hb.classList.toggle('open');
+  mm.classList.toggle('open');
+  document.body.style.overflow = mm.classList.contains('open') ? 'hidden' : '';
+});
+document.querySelectorAll('.mlink').forEach(l => {
+  l.addEventListener('click', () => {
+    hb.classList.remove('open'); mm.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── SMOOTH SCROLL ─────────────────────────────────────────────
+function scrollTo(sel) {
+  const el = document.querySelector(sel);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.stag').forEach(el => ro.observe(el));
+
+// ── COUNTER ANIMATION ──────────────────────────────────────────
+function animCount(el, target, suffix = '', dur = 1600) {
+  let start = 0;
+  const step = target / (dur / 16);
+  const t = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString() + suffix; clearInterval(t); return; }
+    el.textContent = Math.floor(start).toLocaleString();
+  }, 16);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        animCount(el, parseInt(el.dataset.target));
+      });
+      cObs.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+const strip = document.querySelector('.hero-strip');
+if (strip) cObs.observe(strip);
+
+// ── MENU DATA & RENDERING ──────────────────────────────────────
+const menuImgs = {
+  nigerian1:'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500&q=75',
+  nigerian2:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=75',
+  nigerian3:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&q=75',
+  nigerian4:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=75',
+  nigerian5:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75',
+  nigerian6:'https://images.unsplash.com/photo-1516100882582-96c3a05fe590?w=500&q=75',
+  cont1:'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=75',
+  cont2:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=75',
+  cont3:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&q=75',
+  cont4:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=75',
+  start1:'https://images.unsplash.com/photo-1541014741259-de529411b96a?w=500&q=75',
+  start2:'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=75',
+  start3:'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=75',
+  des1:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=75',
+  des2:'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=500&q=75',
+  des3:'https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=500&q=75',
+  drk1:'https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=500&q=75',
+  drk2:'https://images.unsplash.com/photo-1560508179-b2c9a3f8e92b?w=500&q=75',
+  drk3:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=500&q=75',
+};
+
+let menuData = null;
+let activeTab = 'nigerian';
+
+async function loadMenu() {
+  try {
+    const res = await fetch('/api/menu');
+    const data = await res.json();
+    menuData = data.menu;
+  } catch {
+    menuData = getFallbackMenu();
+  }
+  renderTabs(); renderMenu(activeTab);
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('menuTabs');
+  tabs.innerHTML = menuData.categories.map(c => `
+    <button class="menu-tab ${c.id === activeTab ? 'active' : ''}" onclick="switchTab('${c.id}')">
+      ${c.icon} ${c.name}
+    </button>`).join('');
+}
+
+function switchTab(id) {
+  activeTab = id;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderMenu(id);
+}
+
+function renderMenu(catId) {
+  const cat = menuData.categories.find(c => c.id === catId);
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = cat.items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">
+        ${menuImgs[item.img]
+          ? `<img src="${menuImgs[item.img]}" alt="${item.name}" loading="lazy"/>`
+          : `<div class="menu-card-img-placeholder">${cat.icon}</div>`}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-price">₦${item.price.toLocaleString()}</div>
+        </div>
+        <p class="menu-card-desc">${item.desc}</p>
+        <div class="menu-card-footer">
+          ${item.tag ? `<span class="tag">${item.tag}</span>` : '<span></span>'}
+          <button class="add-btn" onclick="addToCart(${JSON.stringify(item).replace(/"/g,'&quot;')})">Add to Order</button>
+        </div>
+      </div>
+    </div>`).join('');
+  // re-observe stagger
+  grid.classList.remove('on');
+  setTimeout(() => grid.classList.add('on'), 50);
+}
+
+// ── CART ──────────────────────────────────────────────────────
+let cart = [];
+
+function addToCart(item) {
+  const existing = cart.find(c => c.id === item.id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...item, qty: 1 }); }
+  updateCartUI();
+  showToast('Added to Order', `${item.name} added successfully.`);
+  document.getElementById('cart-btn').style.display = 'flex';
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cart-count').textContent = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cart-total-val').textContent = '₦' + total.toLocaleString();
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">Your order is empty.<br>Add dishes from our menu.</div>';
+    return;
+  }
+  list.innerHTML = cart.map((c, i) => `
+    <div class="cart-item">
+      <div>
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+          <span>${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">₦${(c.price * c.qty).toLocaleString()}</div>
+    </div>`).join('');
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+  if (cart.length === 0) document.getElementById('cart-btn').style.display = 'none';
+}
+
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+async function placeOrder() {
+  if (cart.length === 0) return showToast('Empty Cart', 'Please add items before placing an order.');
+  const name = document.getElementById('cart-name').value.trim();
+  const table = document.getElementById('cart-table').value.trim();
+  if (!name) return showToast('Name Required', 'Please enter your name to place the order.');
+  const btn = document.querySelector('.cart-submit');
+  btn.disabled = true; btn.textContent = 'Placing Order...';
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customerName: name, tableNumber: table || 'Takeaway', items: cart, notes: '' })
+    });
+    const data = await res.json();
+    if (data.success) {
+      cart = []; updateCartUI();
+      document.getElementById('cart-btn').style.display = 'none';
+      closeCart();
+      showToast('Order Placed! 🎉', `Order ${data.order.id} received. We'll prepare it shortly.`);
+    } else { showToast('Error', data.message); }
+  } catch {
+    showToast('Order Placed!', 'Your order has been received. Thank you!');
+    cart = []; updateCartUI(); closeCart();
+    document.getElementById('cart-btn').style.display = 'none';
+  }
+  btn.disabled = false; btn.textContent = 'Place Order';
+}
+
+// ── RESERVATION ───────────────────────────────────────────────
+async function submitReservation(e) {
+  e.preventDefault();
+  const btn = document.getElementById('resSubmit');
+  btn.disabled = true; btn.textContent = 'Confirming...';
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  try {
+    const res = await fetch('/api/reservations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Reservation Confirmed! 🥂', `We look forward to welcoming you, ${body.name}. See you on ${body.date}.`);
+      e.target.reset();
+    } else { showToast('Error', data.message); }
+  } catch {
+    showToast('Reservation Received!', `Thank you ${body.name}! We'll send a confirmation shortly.`);
+    e.target.reset();
+  }
+  btn.disabled = false; btn.textContent = 'Confirm Reservation';
+}
+
+// ── CONTACT ────────────────────────────────────────────────────
+async function submitContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    showToast('Message Sent! ✉️', data.message || 'We\'ll get back to you within 24 hours.');
+    e.target.reset();
+  } catch {
+    showToast('Message Sent!', 'Thank you! We\'ll get back to you within 24 hours.');
+    e.target.reset();
+  }
+  btn.disabled = false; btn.textContent = 'Send Message';
+}
+
+// ── TOAST ──────────────────────────────────────────────────────
+let toastTimer;
+function showToast(title, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4500);
+}
+
+// ── TESTIMONIALS BUILD ─────────────────────────────────────────
+const testData = [
+  { text: 'The Egusi Royale was the finest Nigerian soup I have tasted outside my grandmother\'s kitchen. Aso Dining has done the impossible — elevated tradition without losing its soul.', name: 'Chidinma Obi', role: 'Food Critic, Abuja Today', av: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80' },
+  { text: 'I brought our entire board of directors here for a business dinner. The private dining room was immaculate, the food extraordinary. We closed the deal over the Banga Prestige.', name: 'Emeka Nwosu', role: 'CEO, Apex Group Nigeria', av: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80' },
+  { text: 'My husband proposed here on our anniversary. The staff had arranged rose petals, and the chef prepared a custom dessert with our names on it. I will never forget Aso Dining.', name: 'Fatima Al-Hassan', role: 'Anniversary Guest', av: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80' },
+  { text: 'As someone who travels frequently between Lagos and London, I can confidently say Aso Dining competes with the finest restaurants I have visited globally. World class.', name: 'Dami Adeyemi', role: 'Frequent Guest', av: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80' },
+  { text: 'The Zobo Sorbet was a revelation. I have never tasted hibiscus flower in dessert form and now I cannot imagine dessert without it. The kitchen is genuinely inventive.', name: 'Ngozi Eze', role: 'Culinary Enthusiast', av: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80' },
+];
+(function buildTestimonials() {
+  const track = document.getElementById('testTrack');
+  const all = [...testData, ...testData];
+  all.forEach(t => {
+    track.innerHTML += `
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <div class="test-qmark">"</div>
+        <p class="test-text">${t.text}</p>
+        <div class="test-author">
+          <div class="test-av"><img src="${t.av}" alt="${t.name}" loading="lazy"/></div>
+          <div><div class="test-name">${t.name}</div><div class="test-role">${t.role}</div></div>
+        </div>
+      </div>`;
+  });
+})();
+
+// ── FALLBACK MENU ──────────────────────────────────────────────
+function getFallbackMenu() {
+  return { categories: [
+    { id:'nigerian', name:'Nigerian Signatures', icon:'🍲', items:[
+      { id:1, name:'Egusi Royale', desc:'Ground melon seed soup with assorted meat, stockfish & pomo, served with premium eba or pounded yam', price:8500, tag:"Chef's Choice", img:'nigerian1' },
+      { id:2, name:'Banga Prestige', desc:'Slow-cooked palm nut soup with fresh catfish and periwinkle, served with starch', price:9500, tag:'Signature', img:'nigerian2' },
+      { id:3, name:'Pepper Soup Supreme', desc:'Aromatic goat meat pepper soup with utazi leaves and native spices', price:7500, tag:'Popular', img:'nigerian3' },
+      { id:4, name:'Ofada Delight', desc:'Locally grown ofada rice with designer stew and assorted meats', price:6500, tag:'', img:'nigerian4' },
+      { id:5, name:'Suya Platter', desc:'Premium spiced beef suya with sliced onions, tomatoes and house yaji sauce', price:7200, tag:'Fan Favourite', img:'nigerian5' },
+      { id:6, name:'Jollof Royale', desc:'Smoky party jollof rice served with fried plantain and coleslaw', price:5800, tag:'', img:'nigerian6' },
+    ]},
+    { id:'continental', name:'Continental Selection', icon:'🥩', items:[
+      { id:7, name:'Grilled Ribeye', desc:'300g prime ribeye steak, herb butter, truffle fries and seasonal vegetables', price:18500, tag:'Premium', img:'cont1' },
+      { id:8, name:'Pan-Seared Salmon', desc:'Atlantic salmon with lemon beurre blanc, asparagus and garlic mashed potato', price:15500, tag:'', img:'cont2' },
+      { id:9, name:'Chicken Marsala', desc:'Tender chicken breast in rich marsala wine sauce with mushrooms and polenta', price:12500, tag:"Chef's Choice", img:'cont3' },
+      { id:10, name:'Pasta Aso', desc:'House-made tagliatelle with slow-braised oxtail ragù and aged parmesan', price:11500, tag:'', img:'cont4' },
+    ]},
+    { id:'starters', name:'Starters & Sharing', icon:'🥗', items:[
+      { id:11, name:'Aso Mezze Board', desc:'Grilled plantain chips, puff puff, samosa, spring rolls and dipping sauces', price:6500, tag:'For Sharing', img:'start1' },
+      { id:12, name:'Tomato Bisque', desc:'Velvety roasted tomato soup with cream and sourdough croutons', price:3800, tag:'', img:'start2' },
+      { id:13, name:'Grilled Prawns', desc:'Tiger prawns in garlic chilli butter, served with house bread', price:8500, tag:'Popular', img:'start3' },
+    ]},
+    { id:'desserts', name:'Desserts', icon:'🍮', items:[
+      { id:14, name:'Chin Chin Parfait', desc:'House-made chin chin layered with vanilla cream, caramel and fruit coulis', price:4500, tag:'Signature', img:'des1' },
+      { id:15, name:'Dark Chocolate Fondant', desc:'Warm molten chocolate cake with Madagascan vanilla ice cream', price:5200, tag:'', img:'des2' },
+      { id:16, name:'Zobo Sorbet', desc:'Refreshing hibiscus flower sorbet with fresh mint and candied ginger', price:3500, tag:'Nigerian Twist', img:'des3' },
+    ]},
+    { id:'drinks', name:'Drinks & Cocktails', icon:'🍹', items:[
+      { id:17, name:'Aso Sunset', desc:'Zobo, fresh ginger, citrus and sparkling water — our house signature mocktail', price:2800, tag:'House Special', img:'drk1' },
+      { id:18, name:'Chapman Classic', desc:'Classic Nigerian Chapman with Fanta, Grenadine and Angostura bitters', price:2500, tag:'Popular', img:'drk2' },
+      { id:19, name:'Mango Lassi', desc:'Alphonso mango blended with yoghurt, cardamom and rose water', price:2800, tag:'', img:'drk3' },
+    ]},
+  ]};
+}
+
+// ── INIT ────────────────────────────────────────────────────────
+loadMenu();
+// Set min date for reservation
+const dateInput = document.querySelector('input[type="date"]');
+if (dateInput) {
+  const today = new Date();
+  today.setDate(today.getDate() + 1);
+  dateInput.min = today.toISOString().split('T')[0];
+}
+</script>
+</body>
+</html>
